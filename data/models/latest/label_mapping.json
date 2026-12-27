@@ -1,0 +1,9 @@
+{
+  "healthy": 0,
+  "noise": 1,
+  "clipping": 2,
+  "frequency_drift": 3,
+  "fading": 4,
+  "band_limited": 5,
+  "hum_interference": 6
+}

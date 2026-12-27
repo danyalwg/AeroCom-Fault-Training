@@ -1,0 +1,125 @@
+{
+  "type": "aerocom_cascaded_ensemble",
+  "class_labels": [
+    "healthy",
+    "noise",
+    "clipping",
+    "frequency_drift",
+    "fading",
+    "band_limited",
+    "hum_interference"
+  ],
+  "members": [
+    {
+      "name": "STFT CNN",
+      "kind": "cnn",
+      "feature_type": "stft",
+      "path": "stft\\best.pt",
+      "weight": 0.020000000000000025
+    },
+    {
+      "name": "Mel CNN",
+      "kind": "cnn",
+      "feature_type": "mel",
+      "path": "mel\\best.pt",
+      "weight": 0.6598390959373212
+    },
+    {
+      "name": "Enhanced Feature Classifier",
+      "kind": "tabular",
+      "feature_type": "handcrafted_enhanced",
+      "path": "audio_features\\best.joblib",
+      "weight": 0.32016090406267883
+    }
+  ],
+  "low_confidence_threshold": 0.45,
+  "disagreement_threshold": 0.35,
+  "weight_selection": {
+    "method": "validation_optimized",
+    "optimizer_success": true,
+    "optimizer_message": "Optimization terminated successfully",
+    "validation_samples": 24619,
+    "branch_order": [
+      "stft",
+      "mel",
+      "audio_features"
+    ],
+    "configured_weights": [
+      0.5,
+      0.3,
+      0.2
+    ],
+    "optimized_weights": [
+      0.020000000000000025,
+      0.6598390959373212,
+      0.32016090406267883
+    ],
+    "selected_weights": [
+      0.020000000000000025,
+      0.6598390959373212,
+      0.32016090406267883
+    ],
+    "configured_validation_metrics": {
+      "log_loss": 0.5205707036391256,
+      "accuracy": 0.7937365449449613,
+      "macro_f1": 0.7676921242996039,
+      "balanced_accuracy": 0.7937365449449613
+    },
+    "optimized_validation_metrics": {
+      "log_loss": 0.43762310050627246,
+      "accuracy": 0.8219261545960437,
+      "macro_f1": 0.8116641216550241,
+      "balanced_accuracy": 0.8219261545960437
+    },
+    "selection_guard": "Optimized weights must preserve macro F1 within 0.2 percentage points."
+  },
+  "evaluation_contract": {
+    "random_seed": 42,
+    "train_split": 0.7,
+    "validation_split": 0.15,
+    "test_split": 0.15,
+    "source_group_split": true,
+    "group_split_candidates": 24
+  },
+  "cascade": {
+    "kind": "healthy_clipping_binary_gate",
+    "path": "cascade\\healthy_clipping_cascade.joblib",
+    "apply_when_base_prediction_in": [
+      "healthy",
+      "clipping"
+    ],
+    "feature_builder": "member_probabilities_plus_weighted_average_confidence"
+  },
+  "cascade_summary": {
+    "retained": true,
+    "retained_on": "source_isolated_validation_holdout",
+    "validation_samples": 7034,
+    "validation_fit_samples": 5276,
+    "validation_selection_samples": 1758,
+    "validation_fit_source_groups": 252,
+    "validation_selection_source_groups": 115,
+    "selection_base_accuracy": 0.5199089874857793,
+    "selection_cascaded_accuracy": 0.5767918088737202,
+    "selection_accuracy_gain": 0.056882821387940874,
+    "selection_base_healthy_clipping_f1": 0.5142159892243087,
+    "selection_cascaded_healthy_clipping_f1": 0.6084036568213784,
+    "selection_healthy_clipping_f1_gain": 0.09418766759706976,
+    "test_samples": 24619,
+    "base_accuracy": 0.8297250091392827,
+    "cascaded_accuracy": 0.8357366261830294,
+    "accuracy_gain": 0.006011617043746642,
+    "base_macro_f1": 0.826283835622798,
+    "cascaded_macro_f1": 0.8369065330644704,
+    "macro_f1_gain": 0.010622697441672435,
+    "base_healthy_clipping_f1": 0.5574669898972336,
+    "cascaded_healthy_clipping_f1": 0.5961010877442444,
+    "healthy_clipping_f1_gain": 0.03863409784701077,
+    "branch_order": [
+      "stft",
+      "mel",
+      "audio_features"
+    ],
+    "prediction_csv": "runs/002_2026-07-16_15-26-57_run\\reports\\cascade\\test_predictions.csv",
+    "model_path": "runs/002_2026-07-16_15-26-57_run\\models\\cascade\\healthy_clipping_cascade.joblib"
+  }
+}

@@ -1,0 +1,46 @@
+# Python caches and test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments and local configuration
+.venv/
+venv/
+env/
+ENV/
+.env
+*.local
+
+# Generated data and run artifacts
+runs/
+outputs/
+logs/
+exports/
+reports/
+data/datasets/
+
+# Keep only the portable deployment bundle, not numbered model backups
+data/models/*
+!data/models/latest/
+!data/models/latest/**
+
+# Local media accidentally copied into the repository
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.aac
+*.ogg
+*.mp4
+*.avi
+*.mov
+
+# Runtime and editor files
+startup_error.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+/binary_classifier_outputs/
+/data/models/latest/hybrid_classifiers/
