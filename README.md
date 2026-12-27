@@ -1,4 +1,4 @@
-# AeroCom Dataset and AI Model Studio
+# AeroCom Fault Training
 
 [Setup](#install-and-run-from-github) · [Workflow](#end-to-end-workflow) · [Training](#how-each-model-is-trained) · [Verification](#verification) · [Runtime application](https://github.com/danyalwg/AeroCom-RT-Fault-Analysis)
 
